@@ -6,6 +6,7 @@ def P(p,b):
   with u.urlopen(q) as r:return json.load(r)
  except Exception:sys.exit(p)
 S=[[-1]*4 for _ in range(32)];J=[[-1]*4 for _ in range(32)]
+A=[0,0,2,4,7,11,16,0];M=[0]*32;K=[0]*32
 for q in range(32):
  r=q>>2;f=(q&3)*2+(r&1)
  for d,(a,b) in enumerate([(1,-1),(1,1),(-1,-1),(-1,1)]):
@@ -13,9 +14,7 @@ for q in range(32):
   if 0<=h<8 and 0<=g<8:S[q][d]=h*4+(g>>1)
   h=r+2*a;g=f+2*b
   if 0<=h<8 and 0<=g<8:J[q][d]=h*4+(g>>1)
-A=[0,0,2,4,7,11,16,0];M=[0]*32;K=[0]*32
-for q in range(32):
- r=q>>2;f=(q&3)*2+(r&1);m=A[r]
+ m=A[r]
  if 2<=r<=5 and 2<=f<=5:m+=3
  if f%7==0:m-=1
  if r==0:m+=8 if f in (2,6) else 4 if f==4 else 0
@@ -72,9 +71,8 @@ def R(b,s,d,a,y,l,q):
  if z:
   t=z[3]
   if z[0]>=d:
-   if z[1]==0:return z[2]
-   if z[1]==1 and z[2]>=y:return z[2]
-   if z[1]==2 and z[2]<=a:return z[2]
+   v=z[2]+l*((z[2]<-9999)-(z[2]>9999))
+   if z[1]==0 or z[1]==1 and v>=y or z[1]==2 and v<=a:return v
  o=[]
  for v in m:
   f,w,ca,cr=v;g=0
@@ -105,7 +103,7 @@ def R(b,s,d,a,y,l,q):
   if a>=y:
    if not ca and not cr:L[l]=v;H[s*1024+f*32+t]+=d*d+1
    break
- T[k]=(d,2 if B<=o0 else 1 if B>=y else 0,B,w)
+ T[k]=(d,2 if B<=o0 else 1 if B>=y else 0,B+l*((B>9999)-(B<-9999)),w)
  return B
 def C(b,s,q,l):
  def P_(x):
